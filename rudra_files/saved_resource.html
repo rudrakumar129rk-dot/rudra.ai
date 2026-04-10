@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<!-- saved from url=(0048)https://app.onecompiler.com/44jxjvh25_44jxxwfsn/ -->
+<html lang="en"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
+    
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Offline Bot | Rudra Kumar</title>
+    <style>
+        * { box-sizing: border-box; }
+        body { 
+            font-family: 'Segoe UI', Roboto, sans-serif; 
+            display: flex; flex-direction: column;
+            justify-content: center; align-items: center; 
+            height: 100vh; background: #121212; margin: 0; color: white;
+        }
+
+        .credit {
+            font-weight: bold; color: #00d2ff; margin-bottom: 15px;
+            text-transform: uppercase; letter-spacing: 3px; font-size: 14px;
+            text-shadow: 0 0 10px rgba(0,210,255,0.5);
+        }
+
+        #chat-container { 
+            width: 90%; max-width: 450px; height: 600px; 
+            background: #1e1e1e; border-radius: 20px; 
+            box-shadow: 0 15px 35px rgba(0,0,0,0.5); 
+            display: flex; flex-direction: column; overflow: hidden;
+            border: 1px solid #333;
+        }
+
+        #chat-window { 
+            flex: 1; padding: 20px; overflow-y: auto; 
+            display: flex; flex-direction: column; gap: 15px;
+            background: linear-gradient(to bottom, #1e1e1e, #181818);
+        }
+
+        .message { 
+            padding: 12px 16px; border-radius: 15px; 
+            max-width: 85%; font-size: 15px; line-height: 1.5;
+            animation: fadeIn 0.3s ease;
+        }
+
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+
+        .bot { background: #333; align-self: flex-start; color: #e0e0e0; border-bottom-left-radius: 2px; }
+        .user { background: #0084ff; align-self: flex-end; color: white; border-bottom-right-radius: 2px; }
+
+        #input-area { display: flex; padding: 20px; background: #252525; border-top: 1px solid #333; }
+        input { 
+            flex: 1; padding: 12px 18px; background: #333; border: none;
+            border-radius: 25px; outline: none; color: white; font-size: 15px;
+        }
+        button { 
+            margin-left: 10px; padding: 0 20px; background: #00d2ff; 
+            color: #000; border: none; border-radius: 25px; 
+            cursor: pointer; font-weight: bold; transition: 0.2s;
+        }
+        button:hover { background: #00a0c4; transform: scale(1.05); }
+
+        #chat-window::-webkit-scrollbar { width: 5px; }
+        #chat-window::-webkit-scrollbar-thumb { background: #444; border-radius: 10px; }
+    </style>
+</head>
+<body>
+
+<div class="credit">Made by Rudra Kumar</div>
+
+<div id="chat-container">
+    <div id="chat-window">
+        <div class="message bot">System Online. Knowledge base expanded. How can I help you?</div>
+    <div class="message user">aarush</div><div class="message bot">Aarush is a highly intelligent person with insane precision.</div><div class="message user">rudra</div><div class="message bot">That data is not in my local storage. Ask me 'Who is Shreyansh?'</div><div class="message user">shreyansh</div><div class="message bot">Shreyansh is a highly intelligent multicellular organism who says ouch every 10 seconds.</div><div class="message user">rudra</div><div class="message bot">That data is not in my local storage. Ask me 'Who is Shreyansh?'</div><div class="message user">about rudra</div><div class="message bot">Rudra hasn't taught me that yet. Try something else.</div><div class="message user">who is rudra</div><div class="message bot">Rudra is the lord. He is the creator of this system and a master of logic.</div><div class="message user">mitochondria</div><div class="message bot">Rudra hasn't taught me that yet. Try something else.</div><div class="message user">darwin</div><div class="message bot">Evolution is the process by which different kinds of living organisms are thought to have developed and diversified from earlier forms during the history of the earth.</div></div>
+    <div id="input-area">
+        <input type="text" id="user-input" placeholder="Ask about Sankalp, Robots, or Evolution..." autocomplete="off">
+        <button id="send-btn">Send</button>
+    </div>
+</div>
+
+<script>
+    const knowledgeBase = [
+        {
+            keywords: ["who is shivansh", "shivansh"],
+            response: "Shivansh is a smart, intelligent kid with high football skills."
+        },
+        {
+            keywords: ["who is aarush", "aarush"],
+            response: "Aarush is a highly intelligent person with insane precision."
+        },
+        {
+            keywords: ["who is shreyansh", "shreyansh"],
+            response: "Shreyansh is a highly intelligent multicellular organism who says ouch every 10 seconds."
+        },
+        {
+            keywords: ["who is sankalp", "sankalp"],
+            response: "Sankalp is a highly skilled homo sapien."
+        },
+        {
+            keywords: ["who is rudra", "rudra kumar"],
+            response: "Rudra is the lord. He is the creator of this system and a master of logic."
+        },
+        {
+            keywords: ["what is robotics", "robot", "robots"],
+            response: "Robotics is the intersection of science, engineering, and technology that produces machines, called robots, that substitute for or replicate human actions."
+        },
+        {
+            keywords: ["what is evolution", "darwin", "natural selection"],
+            response: "Evolution is the process by which different kinds of living organisms are thought to have developed and diversified from earlier forms during the history of the earth."
+        },
+        {
+            keywords: ["cybersecurity", "hacking", "firewall"],
+            response: "Cybersecurity is the state of being protected against the criminal or unauthorized use of electronic data, or the measures taken to achieve this."
+        },
+        {
+            keywords: ["atmosphere", "what is the air", "oxygen"],
+            response: "The atmosphere is a layer of gases surrounding Earth. It is composed of 78% nitrogen, 21% oxygen, and small amounts of other gases."
+        },
+        {
+            keywords: ["what is a star", "stars"],
+            response: "A star is a luminous ball of gas, mostly hydrogen and helium, held together by its own gravity. Nuclear fusion in its core produces energy."
+        },
+        {
+            keywords: ["what is coding", "programming"],
+            response: "Coding is how we communicate with computers. It is the process of using a language that a computer understands to give it instructions."
+        },
+        {
+            keywords: ["meaning of life", "42"],
+            response: "The answer to the ultimate question of life, the universe, and everything is 42. But for most, it is finding what makes you happy!"
+        },
+        {
+            keywords: ["is ai dangerous", "terminator"],
+            response: "AI is a tool. Its safety depends on how it is programmed and used by humans. Currently, I'm quite friendly!"
+        },
+        {
+            keywords: ["black hole", "singularity"],
+            response: "A black hole is a place in space where gravity pulls so much that even light can not get out."
+        },
+        {
+            keywords: ["hi", "hello", "hey"],
+            response: "Hello! System is running at 100% efficiency. What's on your mind?"
+        },
+        {
+            keywords: ["time", "clock"],
+            response: "The local time is " + new Date().toLocaleTimeString() + "."
+        },
+        {
+            keywords: ["who are you", "your name"],
+            response: "I am an Advanced Offline Logic Engine developed by Rudra Kumar."
+        },
+        {
+            keywords: ["bye", "goodbye"],
+            response: "Goodbye! Don't forget to keep learning."
+        }
+    ];
+
+    const chatWindow = document.getElementById('chat-window');
+    const userInput = document.getElementById('user-input');
+    const sendBtn = document.getElementById('send-btn');
+
+    function processMessage() {
+        const inputVal = userInput.value.trim();
+        if (!inputVal) return;
+
+        appendMessage(inputVal, 'user');
+        userInput.value = "";
+
+        setTimeout(() => {
+            const reply = findBestMatch(inputVal.toLowerCase());
+            appendMessage(reply, 'bot');
+        }, 600);
+    }
+
+    function findBestMatch(input) {
+        for (let item of knowledgeBase) {
+            for (let key of item.keywords) {
+                if (input.includes(key)) {
+                    return item.response;
+                }
+            }
+        }
+        
+        const fallbacks = [
+            "I'm not sure about that. Try asking about Sankalp, Robots, or Space!",
+            "Rudra hasn't taught me that yet. Try something else.",
+            "That data is not in my local storage. Ask me 'Who is Shreyansh?'"
+        ];
+        return fallbacks[Math.floor(Math.random() * fallbacks.length)];
+    }
+
+    function appendMessage(text, sender) {
+        const msgDiv = document.createElement('div');
+        msgDiv.className = `message ${sender}`;
+        msgDiv.innerText = text;
+        chatWindow.appendChild(msgDiv);
+        chatWindow.scrollTop = chatWindow.scrollHeight;
+    }
+
+    sendBtn.addEventListener('click', processMessage);
+    userInput.addEventListener('keypress', (e) => {
+        if (e.key === 'Enter') processMessage();
+    });
+</script>
+
+<script defer="" src="./v8c78df7c7c0f484497ecbca7046644da1771523124516" integrity="sha512-8DS7rgIrAmghBFwoOTujcf6D9rXvH8xm8JQ1Ja01h9QX8EzXldiszufYa4IFfKdLUKTTrnSFXLDkUEOTrZQ8Qg==" data-cf-beacon="{&quot;version&quot;:&quot;2024.11.0&quot;,&quot;token&quot;:&quot;b6c6421bde3c48e5ac7f9b8dbecc7bd7&quot;,&quot;r&quot;:1,&quot;server_timing&quot;:{&quot;name&quot;:{&quot;cfCacheStatus&quot;:true,&quot;cfEdge&quot;:true,&quot;cfExtPri&quot;:true,&quot;cfL4&quot;:true,&quot;cfOrigin&quot;:true,&quot;cfSpeedBrain&quot;:true},&quot;location_startswith&quot;:null}}" crossorigin="anonymous"></script>
+
+</body></html>
